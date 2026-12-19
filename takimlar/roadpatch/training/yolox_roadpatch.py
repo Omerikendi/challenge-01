@@ -36,7 +36,7 @@ class Exp(BaseExp):
         self.act = "relu"
         self.input_size = (416, 416)
         self.test_size = (416, 416)
-        self.random_size = (10, 20)
+        self.random_size = (12, 14)  # 384-448; geniş aralık 6 GB GPU'da çok yavaş
         self.mosaic_scale = (0.5, 1.5)
         self.mosaic_prob = 0.5
         self.mixup_prob = 0.0
