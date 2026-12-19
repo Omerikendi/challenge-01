@@ -48,13 +48,13 @@ class Exp(BaseExp):
         self.no_aug_epochs = 5
         self.warmup_epochs = 2
         self.eval_interval = 5
-        self.print_interval = 50
+        self.print_interval = int(os.environ.get("RP_PRINT", 50))
         self.basic_lr_per_img = 0.01 / 64.0
 
         self.data_dir = os.environ.get("RP_VERI", "data/coco")
         self.train_ann = "instances_train2017.json"
         self.val_ann = "instances_val2017.json"
-        self.data_num_workers = 4
+        self.data_num_workers = int(os.environ.get("RP_WORKERS", 4))
         self.exp_name = "roadpatch_nano_relu"
 
     def get_model(self, sublinear=False):

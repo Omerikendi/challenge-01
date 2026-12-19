@@ -15,6 +15,7 @@ VERI="${VERI:?RDD2022 YOLO klasörü (Japan/, Czech/)}"
 CIKTI="${CIKTI:-$HOME/rp}"
 EPOCH="${RP_EPOCH:-40}"
 BATCH="${RP_BATCH:-32}"
+export RP_WORKERS="${RP_WORKERS:-2}"  # WSL2'de 4 süreçte veri yükleyici takılıyor
 
 mkdir -p "$CIKTI"
 cd "$CIKTI"
