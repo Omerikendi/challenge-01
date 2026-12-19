@@ -1,0 +1,54 @@
+{
+  "model": {
+    "onnx": "model/roadpatch_nano.onnx",
+    "artifacts": "model/tidl",
+    "giris": [416, 416],
+    "siniflar": ["catlak", "cukur"],
+    "esik": 0.30,
+    "nms": 0.45
+  },
+  "kamera": {
+    "_not": "Araca montaj: yerden yükseklik (m), aşağı eğim (derece), yatay görüş açısı (derece). Demo değerleri, sahada kalibre edilmeli.",
+    "yukseklik_m": 1.45,
+    "egim_derece": 12.0,
+    "yatay_fov_derece": 70.0,
+    "en_uzak_m": 25.0
+  },
+  "eslestirme": {
+    "_not": "Yeni gözlemi mevcut hasara bağlama yarıçapı = max(taban, konum belirsizliği toplamı).",
+    "taban_yaricap_m": 3.0,
+    "en_buyuk_yaricap_m": 8.0,
+    "gorsel_benzerlik_esigi": 0.55,
+    "onarildi_icin_bos_gecis": 2
+  },
+  "buyume": {
+    "en_az_gozlem": 3,
+    "en_az_gun": 7,
+    "kalite_esigi": 0.45,
+    "buyuyor_esigi_yuzde_gun": 0.5,
+    "kuculuyor_esigi_yuzde_gun": -0.5,
+    "kritik_alan_m2": {"catlak": 1.5, "cukur": 0.35},
+    "ufuk_gun": 60
+  },
+  "oncelik": {
+    "_not": "Ağırlıkların toplamı 1. Başlangıç varsayımıdır; belediyenin bakım politikasıyla kalibre edilmelidir.",
+    "agirlik": {
+      "siddet": 0.30,
+      "maruziyet": 0.22,
+      "hassas_bolge": 0.20,
+      "buyume": 0.18,
+      "guven": 0.10
+    },
+    "hassas_bolge_mesafe_m": 75,
+    "dogrula_guven_esigi": 0.45,
+    "eski_gozlem_gun": 30
+  },
+  "planlama": {
+    "ekip_sayisi": 2,
+    "vardiya_saat": 8,
+    "kume_yaricap_m": 150,
+    "ulasim_saat_paket": 0.5,
+    "is_saat": {"catlak": 0.6, "cukur": 1.2},
+    "is_saat_m2": {"catlak": 0.4, "cukur": 1.5}
+  }
+}
