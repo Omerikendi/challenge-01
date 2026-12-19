@@ -12,7 +12,9 @@
     "yukseklik_m": 1.45,
     "egim_derece": 12.0,
     "yatay_fov_derece": 70.0,
-    "en_uzak_m": 25.0
+    "en_uzak_m": 25.0,
+    "olcum_uzak_m": 12.0,
+    "serit_yari_genislik_m": 4.0
   },
   "eslestirme": {
     "_not": "Yeni gözlemi mevcut hasara bağlama yarıçapı = max(taban, konum belirsizliği toplamı).",
@@ -28,6 +30,8 @@
     "buyuyor_esigi_yuzde_gun": 0.5,
     "kuculuyor_esigi_yuzde_gun": -0.5,
     "kritik_alan_m2": {"catlak": 1.5, "cukur": 0.35},
+    "_catlak_not": "Çatlakta alan = çatlak boyu x bakım bandı (sızdırmazlık için ~30 cm).",
+    "catlak_bant_m": 0.3,
     "ufuk_gun": 60
   },
   "oncelik": {

@@ -130,6 +130,9 @@ class YerIzdusumu:
         self.egim = math.radians(kamera["egim_derece"])
         self.f = (genislik / 2) / math.tan(math.radians(kamera["yatay_fov_derece"]) / 2)
         self.en_uzak = kamera.get("en_uzak_m", 25.0)
+        # alan ölçümü yalnızca yakın bantta ve şerit içinde güvenilir
+        self.olcum_uzak = kamera.get("olcum_uzak_m", 12.0)
+        self.yan_sinir = kamera.get("serit_yari_genislik_m", 4.0)
 
     def nokta(self, u, v):
         """Piksel -> (ileri_m, sag_m). Ufkun üstündeyse None."""
@@ -145,7 +148,12 @@ class YerIzdusumu:
         return ileri, sag
 
     def kutu(self, x1, y1, x2, y2):
-        """Kutu -> (merkez ileri, merkez sağ, alan m², uzunluk m). Kutu yere izdüşmüyorsa None."""
+        """Kutu -> (merkez ileri, merkez sağ, alan m², uzunluk m, kırpıldı mı).
+
+        Kutu yere izdüşmüyorsa None. Ölçüm bandının (olcum_uzak_m) ötesine ya da
+        şerit dışına taşan kısım kırpılır; bu durumda alan alt sınırdır ve
+        kırpıldı=True döner (büyüme trendinde düşük kaliteli sayılır).
+        """
         alt_sol, alt_sag = self.nokta(x1, y2), self.nokta(x2, y2)
         ust_sol, ust_sag = self.nokta(x1, y1), self.nokta(x2, y1)
         if alt_sol is None or alt_sag is None:
@@ -154,7 +162,18 @@ class YerIzdusumu:
             # üst kenar ufka yakın: en uzak mesafeyle kırp
             ust_sol = (self.en_uzak, alt_sol[1] * self.en_uzak / max(alt_sol[0], 0.1))
             ust_sag = (self.en_uzak, alt_sag[1] * self.en_uzak / max(alt_sag[0], 0.1))
-        koseler = [alt_sol, alt_sag, ust_sag, ust_sol]
+        kirpildi = False
+
+        def sinirla(k):
+            nonlocal kirpildi
+            ileri = min(k[0], max(self.olcum_uzak, alt_sol[0], alt_sag[0]))
+            sag = max(-self.yan_sinir, min(self.yan_sinir, k[1]))
+            if (ileri, sag) != k:
+                kirpildi = True
+            return ileri, sag
+
+        koseler = [sinirla(k) for k in (alt_sol, alt_sag, ust_sag, ust_sol)]
+        alt_sol, alt_sag, ust_sag, ust_sol = koseler
         alan = 0.0
         for i in range(4):
             a, b = koseler[i], koseler[(i + 1) % 4]
@@ -163,7 +182,7 @@ class YerIzdusumu:
         derinlik = (ust_sol[0] + ust_sag[0]) / 2 - (alt_sol[0] + alt_sag[0]) / 2
         genislik = abs(alt_sag[1] - alt_sol[1])
         merkez = ((alt_sol[0] + ust_sol[0]) / 2, (alt_sol[1] + alt_sag[1] + ust_sol[1] + ust_sag[1]) / 4)
-        return merkez[0], merkez[1], alan, max(derinlik, genislik)
+        return merkez[0], merkez[1], alan, max(derinlik, genislik), kirpildi
 
     def belirsizlik(self, ileri_m, hdop=1.0) -> float:
         """Metre cinsinden 1-sigma konum belirsizliği (GNSS + izdüşüm)."""

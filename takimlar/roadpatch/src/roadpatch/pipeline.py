@@ -47,14 +47,21 @@ class Sistem:
             yer = izd.kutu(t.x1, t.y1, t.x2, t.y2)
             if yer is None:
                 continue
-            ileri, sag, alan, uzunluk = yer
+            ileri, sag, alan, uzunluk, kirpildi = yer
             yon = konum.yon if not math.isnan(konum.yon) else 0.0
             lat, lon = geo.kaydir(konum.lat, konum.lon, ileri, sag, yon)
             kutu = (t.x1, t.y1, t.x2, t.y2)
+            kalite = goruntu_kalitesi(img, kutu)
+            if kirpildi:
+                kalite *= 0.5  # alan eksik ölçüldü: trende girmesin
+            sinif = siniflar[t.sinif]
+            if sinif == "catlak":
+                # çatlağın kutusu çoğunlukla boş asfalt; bakım alanı boy x bant
+                alan = min(alan, uzunluk * self.ayar["buyume"].get("catlak_bant_m", 0.3))
             adaylar.append(track.Aday(
-                zaman=konum.zaman, sinif=siniflar[t.sinif], skor=t.skor, lat=lat, lon=lon,
+                zaman=konum.zaman, sinif=sinif, skor=t.skor, lat=lat, lon=lon,
                 belirsizlik=izd.belirsizlik(ileri, konum.hdop), alan_m2=alan, uzunluk_m=uzunluk,
-                mesafe_m=ileri, kalite=goruntu_kalitesi(img, kutu), kutu=kutu,
+                mesafe_m=ileri, kalite=kalite, kutu=kutu,
                 imza=gorsel_imza(img, kutu)))
             adaylar[-1]._img = img  # kırpıntı için; depoya yazılmaz
         return adaylar

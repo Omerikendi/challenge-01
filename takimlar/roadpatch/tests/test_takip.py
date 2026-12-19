@@ -24,6 +24,16 @@ def test_izdusum_yakin_nokta_daha_alt_satirda():
     assert izd.belirsizlik(20) > izd.belirsizlik(5)
 
 
+def test_buyuk_kutu_olcum_bandina_kirpilir():
+    izd = geo.YerIzdusumu(1280, 720, AYAR["kamera"])
+    kucuk = izd.kutu(600, 600, 680, 660)
+    buyuk = izd.kutu(0, 380, 1280, 719)  # neredeyse tüm yol yüzeyi
+    assert not kucuk[4]
+    assert buyuk[4]
+    serit = 2 * AYAR["kamera"]["serit_yari_genislik_m"]
+    assert buyuk[2] <= serit * AYAR["kamera"]["olcum_uzak_m"]
+
+
 def test_kareler_arasi_tek_iz():
     t = track.KareTakipci()
     for i in range(5):
