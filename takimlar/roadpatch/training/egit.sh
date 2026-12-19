@@ -33,7 +33,7 @@ fi
 
 cd YOLOX
 export PYTHONPATH="$PWD:${PYTHONPATH:-}"
-RP_VERI="$CIKTI/coco" RP_EPOCH="$EPOCH" python3 -m yolox.tools.train \
+RP_VERI="$CIKTI/coco" RP_EPOCH="$EPOCH" python3 tools/train.py \
     -f "$BURASI/yolox_roadpatch.py" -d 1 -b "$BATCH" --fp16 -o -c ../yolox_nano.pth
 
 SON="YOLOX_outputs/roadpatch_nano_relu/best_ckpt.pth"

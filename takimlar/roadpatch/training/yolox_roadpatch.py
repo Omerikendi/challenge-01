@@ -7,7 +7,7 @@ Megvii YOLOX'taki nano modelinden üç değişiklik:
 TI'ın "ti_lite" modellerinde yaptığı değişikliklerle aynı yaklaşım.
 
 Megvii YOLOX reposunun içinden çalıştırılır:
-  python -m yolox.tools.train -f <bu dosya> -d 1 -b 32 --fp16 -c yolox_nano.pth
+  python tools/train.py -f <bu dosya> -d 1 -b 32 --fp16 -c yolox_nano.pth
 """
 import os
 
