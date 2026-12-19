@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoadPatch · Bakım Karar Paneli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sim-bant" hidden>SİMÜLASYON VERİSİ · Bu ekrandaki geçmiş gözlemler demo amaçlı üretilmiştir. Canlı geçişte eklenen kayıtlar "model" etiketiyle görünür.</div>
+<header>
+  <div class="marka">
+    <span class="logo">RP</span>
+    <div>
+      <h1>RoadPatch</h1>
+      <small>Tespit et → Takip et → Tahmin et → Önceliklendir → Müdahale et</small>
+    </div>
+  </div>
+  <nav>
+    <button data-sekme="oncelik" class="aktif">Öncelik listesi</button>
+    <button data-sekme="harita">Harita</button>
+    <button data-sekme="plan">Operasyon planı</button>
+    <button data-sekme="dogrula">Doğrulama kuyruğu</button>
+    <button data-sekme="yontem">Nasıl karar veriyor?</button>
+  </nav>
+  <div id="bugun"></div>
+</header>
+
+<section id="sayaclar"></section>
+
+<main>
+  <section id="oncelik" class="sekme aktif">
+    <div class="filtre">
+      <label><input type="checkbox" id="kapali-goster"> Kapanan kayıtları göster</label>
+      <span class="ipucu">Satıra tıklayın: gözlem geçmişi, büyüme analizi ve kararın gerekçesi açılır.</span>
+    </div>
+    <table id="liste">
+      <thead><tr><th>#</th><th>Kayıt</th><th>Skor</th><th>Öneri</th><th>Büyüme</th><th>Neden?</th><th>Son gözlem</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="harita" class="sekme">
+    <div class="harita-kutu"><svg id="harita-svg" viewBox="0 0 1000 700"></svg>
+      <div class="lejant">
+        <span><i class="nok acil"></i>Acil</span><span><i class="nok planla"></i>Planla</span>
+        <span><i class="nok izle"></i>İzle</span><span><i class="nok dogrula"></i>Doğrula</span>
+        <span><i class="nok kapandi"></i>Kapandı</span><span><i class="halka"></i>Büyüyor</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="plan" class="sekme">
+    <form id="plan-form">
+      <label>Ekip sayısı <input type="number" id="ekip" min="1" max="20" value="2"></label>
+      <label>Vardiya (saat) <input type="number" id="saat" min="1" max="24" step="0.5" value="8"></label>
+      <button type="submit">Planı hesapla</button>
+      <span class="ipucu">Yakındaki işler tek pakette toplanır; acil işler önce, sonra saat başına en çok riski azaltan paketler seçilir.</span>
+    </form>
+    <div id="plan-sonuc"></div>
+  </section>
+
+  <section id="dogrula" class="sekme">
+    <p class="ipucu">Bu kayıtlar için ekip göndermeden önce kanıt gerekiyor: düşük güvenli tespit, eski gözlem ya da son geçişlerde görülmeyen hasar. Bir sonraki araç geçişinde öncelikle bu noktalara bakılır.</p>
+    <div id="dogrula-liste"></div>
+    <h3>Büyüme tahmini yapılamayanlar</h3>
+    <p class="ipucu">Yeterli nitelikli gözlem yokken sistem tahmin uydurmaz; eksik olanı söyler.</p>
+    <div id="yetersiz-liste"></div>
+  </section>
+
+  <section id="yontem" class="sekme"></section>
+</main>
+
+<aside id="detay" hidden>
+  <button class="kapat" title="Kapat">×</button>
+  <div id="detay-icerik"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
