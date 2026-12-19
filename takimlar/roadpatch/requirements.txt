@@ -1,0 +1,3 @@
+# Ek Python paketi gerekmiyor: NumPy, OpenCV ve ONNX Runtime referans ortamdaki
+# t3-gem-o1-edgeai paketiyle geliyor. Panel standart kütüphaneyle çalışır.
+# Testler için (kartta zorunlu değil): pytest==8.3.4
