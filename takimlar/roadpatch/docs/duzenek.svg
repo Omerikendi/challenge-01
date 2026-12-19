@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="sans-serif" font-size="14">
+  <rect width="900" height="300" fill="#f6f7f5"/>
+  <g fill="#fff" stroke="#12332b" stroke-width="2">
+    <rect x="20" y="40" width="150" height="60" rx="8"/>
+    <rect x="20" y="130" width="150" height="60" rx="8"/>
+    <rect x="250" y="70" width="230" height="160" rx="10" fill="#12332b"/>
+    <rect x="560" y="40" width="160" height="60" rx="8"/>
+    <rect x="560" y="130" width="160" height="60" rx="8"/>
+    <rect x="560" y="220" width="160" height="60" rx="8"/>
+    <rect x="770" y="110" width="110" height="80" rx="8"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="95" y="67">Yol kamerası</text><text x="95" y="86" font-size="11" fill="#5d6862">USB / MIPI CSI</text>
+    <text x="95" y="157">GNSS alıcısı</text><text x="95" y="176" font-size="11" fill="#5d6862">NMEA, UART/USB</text>
+    <text x="365" y="100" fill="#fff" font-weight="bold">T3-GEM-O1</text>
+    <text x="365" y="125" fill="#cfe3da" font-size="12">YOLOX-nano tespit</text>
+    <text x="365" y="145" fill="#cfe3da" font-size="12">yere izdüşüm + takip</text>
+    <text x="365" y="165" fill="#cfe3da" font-size="12">büyüme tahmini</text>
+    <text x="365" y="185" fill="#cfe3da" font-size="12">öncelik + planlama</text>
+    <text x="365" y="210" fill="#9fc4b5" font-size="11">internetsiz</text>
+    <text x="640" y="67">SQLite deposu</text><text x="640" y="86" font-size="11" fill="#5d6862">hasar · gözlem · onarım</text>
+    <text x="640" y="157">Bağlam GeoJSON</text><text x="640" y="176" font-size="11" fill="#5d6862">yol sınıfı · okul · geçit</text>
+    <text x="640" y="247">Yerel web paneli</text><text x="640" y="266" font-size="11" fill="#5d6862">:8080, yerel ağ</text>
+    <text x="825" y="145">Bakım</text><text x="825" y="165">ekibi</text>
+  </g>
+  <g stroke="#127a5b" stroke-width="2" fill="none" marker-end="url(#ok)">
+    <path d="M170 70 L250 110"/><path d="M170 160 L250 150"/>
+    <path d="M480 110 L560 70"/><path d="M560 160 L480 160"/><path d="M480 200 L560 250"/>
+    <path d="M720 250 Q760 240 790 190"/>
+  </g>
+  <defs><marker id="ok" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#127a5b"/></marker></defs>
+</svg>
