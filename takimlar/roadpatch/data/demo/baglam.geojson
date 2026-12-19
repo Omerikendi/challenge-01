@@ -1,0 +1,205 @@
+{
+ "type": "FeatureCollection",
+ "name": "roadpatch-demo-baglam (SİMÜLASYON)",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yol",
+    "ad": "Cumhuriyet Bulvarı",
+    "sinif": "ana_arter",
+    "trafik_gunluk": 32000,
+    "otobus": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.8029661,
+      39.903
+     ],
+     [
+      32.8170339,
+      39.903
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yol",
+    "ad": "Okul Caddesi",
+    "sinif": "toplayici",
+    "trafik_gunluk": 9000,
+    "otobus": true
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.81,
+      39.8985034
+     ],
+     [
+      32.81,
+      39.9070469
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yol",
+    "ad": "Lale Sokak",
+    "sinif": "yerel",
+    "trafik_gunluk": 900,
+    "otobus": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.8058969,
+      39.9049785
+     ],
+     [
+      32.8141031,
+      39.9049785
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yol",
+    "ad": "Sanayi Yolu",
+    "sinif": "toplayici",
+    "trafik_gunluk": 6500,
+    "otobus": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.8129308,
+      39.8989531
+     ],
+     [
+      32.8164477,
+      39.901651
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yol",
+    "ad": "Çınar Sokak",
+    "sinif": "yerel",
+    "trafik_gunluk": 600,
+    "otobus": false
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      32.8047246,
+      39.9007517
+     ],
+     [
+      32.8082415,
+      39.9007517
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "okul",
+    "ad": "Atatürk İlkokulu"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.8104689,
+     39.9035396
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yaya_gecidi",
+    "ad": "Bulvar geçidi"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.8078898,
+     39.9030719
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "hastane",
+    "ad": "İlçe Devlet Hastanesi"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.815041,
+     39.9024604
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "durak",
+    "ad": "Bulvar durağı"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.8124619,
+     39.9029101
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "yaya_gecidi",
+    "ad": "Okul önü geçidi"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.8100938,
+     39.9038544
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "tur": "park",
+    "ad": "Lale Parkı"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     32.806952,
+     39.9052483
+    ]
+   }
+  }
+ ]
+}
