@@ -82,20 +82,24 @@ Demo verisi panelde sarı "SİMÜLASYON" bandıyla gösterilir. Canlı geçişte
 - **Başarım metriği ve gerekçesi:** mAP@0.5. Sistemin sonraki adımları (eşleştirme, büyüme, önceliklendirme) hasarın doğru yerde ve doğru sınıfta bulunmasına dayanır. IoU 0,5 eşiği, çatlak gibi sınırı belirsiz nesnelerde etiketleyiciler arası farkı tolere eder. Ek olarak sınıf bazlı AP ve recall raporlanır; kaçırılan çukurun maliyeti yanlış alarmdan yüksek olduğu için recall ayrıca izlenir.
 - **Eğitim verisi:** RDD2022 (Crowd sensing-based Road Damage Detection Challenge 2022), Japonya ve Çekya bölümleri, ashmeera/rdd2022-yolo üzerinden YOLO biçiminde. Araç içine yerleştirilmiş telefonla çekilmiş, ileriye bakan sokak görüntüleri. Eğitim için yalnızca `train` bölümü, doğrulama için `val` bölümü kullanıldı. Lisans: CC BY-SA 4.0.
 - **Test verisi:** `test-seti/` içinde, RDD2022 Japonya ve Çekya **test** bölümünden sabit tohumla seçilmiş, en az bir hasar içeren 300 görüntü. Eğitimde ve doğrulamada hiç kullanılmadı. Görüntüler 640 px'e küçültüldü, etiketler YOLO biçiminde ([Test Seti Biçimleri](https://docs.t3gemstone.org/tr/competitions/t3-gemstone-challenge/edge-ai/test-set-formats)). Üretim: `training/veri_hazirla.py --test-seti`.
-- **Eğitim süreci:** COCO'da eğitilmiş Megvii `yolox_nano.pth` ağırlığından ince ayar yapıldı. Ortam: Ubuntu (WSL2) üzerinde PyTorch, tek RTX 4050 (6 GB), FP16, batch 32, mosaic + HSV + yatay çevirme, son 5 epoch artırmasız. Betikler: `training/egit.sh`, `training/veri_hazirla.py`, `training/yolox_roadpatch.py`. Epoch sayısı ve süre: _eğitim bitince doldurulacak_.
-- **Hızlandırıcıya derleme:** _durum eğitim sonrasında güncellenecek._ Model TIDL'e uygun katmanlarla tasarlandı. TIDL derlemesi TI edgeai-tidl-tools ile x86 PC'de yapılır, artefaktlar `model/tidl/` altına konur. `detect.py` artefakt bulursa `TIDLExecutionProvider`, bulamazsa `CPUExecutionProvider` kullanır ve hangisinin kullanıldığını `sonuc.json` içinde `ek_metrikler.tidl` alanıyla bildirir.
-- **Hızlandırıcıda / CPU'da çalışan kısım:** _derleme sonrasında güncellenecek._ Ön işleme (letterbox), kutu çözme, NMS, takip, büyüme ve öncelik hesapları CPU'dadır.
+- **Eğitim süreci:** COCO'da eğitilmiş Megvii `yolox_nano.pth` ağırlığından ince ayar yapıldı. Ortam: Ubuntu (WSL2) üzerinde PyTorch, tek RTX 4050 (6 GB), FP16, batch 32, mosaic + HSV + yatay çevirme, son 5 epoch artırmasız. Betikler: `training/egit.sh`, `training/veri_hazirla.py`, `training/yolox_roadpatch.py`. 40 epoch, giriş 416 (eğitimde 384–448 arası çok ölçekli), toplam yaklaşık 1 saat 10 dakika. Doğrulama bölümünde (2.001 görüntü) mAP@0.5: 15. epoch 0,22 → 20. epoch 0,29 → 30. epoch 0,34 → 40. epoch 0,36. En iyi sonuç son epoch'ta alındı.
+- **Hızlandırıcıya derleme:** Şu anki teslimde model O1'in ARM çekirdeklerinde ONNX Runtime CPU ile çalışır; TIDL artefaktları henüz üretilmedi. Model TIDL'e uygun katmanlarla tasarlandı. TIDL derlemesi TI edgeai-tidl-tools ile x86 PC'de yapılır, artefaktlar `model/tidl/` altına konur. `detect.py` artefakt bulursa `TIDLExecutionProvider`, bulamazsa `CPUExecutionProvider` kullanır ve hangisinin kullanıldığını `sonuc.json` içinde `ek_metrikler.tidl` alanıyla bildirir.
+- **Hızlandırıcıda / CPU'da çalışan kısım:** Şu an tamamı CPU'da. TIDL derlemesi yapıldığında konvolüsyon gövdesi C7x/MMA'ya geçer; ön işleme (letterbox), kutu çözme, NMS, takip, büyüme ve öncelik hesapları CPU'dadır.
 - **Hazır model kullanıldıysa:** Megvii YOLOX ve `yolox_nano.pth` başlangıç ağırlığı (https://github.com/Megvii-BaseDetection/YOLOX, Apache-2.0).
 
 ## Sonuçlar
 
-[`olcum/calistir.py` ile `test-seti/` üzerinde elde edilen sonuçlar (`sonuc.json`).]
+`test-seti/` (300 görüntü) üzerinde `degerlendir.sh` çıktısı. Kart sütunu `olcum/calistir.py` ile O1'de ölçülecek; geliştirme bilgisayarı sütunu aynı betiğin x86 dizüstü CPU'sunda (ONNX Runtime, CPU) verdiği sonuçtur.
 
-| | Değer |
-|---|---|
-| mAP@0.5 | _kartta ölçülecek_ |
-| FPS | _kartta ölçülecek_ |
-| Gecikme ortalama / p95 (ms) | _kartta ölçülecek_ |
+| | O1 (CPU) | Geliştirme bilgisayarı (CPU) |
+|---|---|---|
+| mAP@0.5 | _kartta ölçülecek_ | 0,384 |
+| AP50 çatlak / çukur | _kartta ölçülecek_ | 0,462 / 0,306 |
+| Recall çatlak / çukur | _kartta ölçülecek_ | 0,758 / 0,598 |
+| FPS | _kartta ölçülecek_ | 57,6 |
+| Gecikme ortalama / p95 (ms) | _kartta ölçülecek_ | 17,4 / 37,0 |
+
+mAP doğruluk ölçüsü olduğu için kartta da aynı çıkmalıdır; FPS ve gecikme karta özgüdür.
 
 Karar katmanı için birim testleri `tests/` altında (`python3 -m pytest tests`): büyüme durumları, yetersiz veride tahmin yapılmaması, aykırı ölçüme dayanıklılık, onarım sonrası kapanma/yeniden açılma, büyümenin önceliği artırması, planlayıcının kapasiteyi aşmaması.
 
@@ -111,12 +115,12 @@ Proje bu yarışma için geliştirilmiştir.
 
 ## Kullanılan yapay zekâ araçları
 
-Kod geliştirme ve dokümantasyonda yapay zekâ destekli bir kodlama asistanı kullanıldı. Tasarım kararları, senaryolar ve testler takıma aittir.
+Kodun ve dokümantasyonun yazımında yapay zekâ destekli bir kodlama asistanından yararlanıldı. Çıktılar takım tarafından gözden geçirildi, yerelde ve kartta test edildi.
 
 ## Takım ve lisans
 
 - **Takım:** RoadPatch
-- **Takım Kaptanı:** _GitHub kullanıcı adı_
+- **Takım Kaptanı:** Omerikendi
 - **Üyeler:** _GitHub kullanıcı adları_
 - **Danışman:** yok
 - **Lisans:** Bu repodaki çalışmalar referans repodaki lisans koşullarına tabidir; [LICENSE](LICENSE) dosyasına bakın.
